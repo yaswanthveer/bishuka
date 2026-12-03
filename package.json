@@ -1,0 +1,10 @@
+{
+  "name": "bishuka-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BISHUKA creative agency website (static, no dependencies)",
+  "scripts": {
+    "build": "node src/build.js",
+    "start": "node src/build.js && node src/serve.js"
+  }
+}

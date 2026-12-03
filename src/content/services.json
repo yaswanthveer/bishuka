@@ -1,0 +1,168 @@
+[
+ {
+  "name": "Strategy",
+  "text": "We define the direction behind meaningful creative work, bringing clarity, purpose and consistency to every idea and every expression.",
+  "items": [
+   "Creative Direction",
+   "Art Direction",
+   "Brand Strategy",
+   "Visual Communication"
+  ],
+  "images": [
+   "4211366789",
+   "e2af15cbeb",
+   "ad45f9939b"
+  ]
+ },
+ {
+  "name": "Branding",
+  "text": "We create distinctive identity systems that express who brands are, what they stand for and how they connect with the world.",
+  "items": [
+   "Visual Identity",
+   "Logo Design",
+   "Personal Branding",
+   "Professional Branding",
+   "Product Branding"
+  ],
+  "images": [
+   "e2af15cbeb",
+   "ad45f9939b",
+   "dce0d19809"
+  ]
+ },
+ {
+  "name": "Design",
+  "text": "Considered design across screens, print and space, built on one consistent visual system.",
+  "items": [
+   "Graphic Design",
+   "Visual Systems",
+   "Campaign Design",
+   "Presentation Design"
+  ],
+  "images": [
+   "ff8f15ac1a",
+   "d2f5cf208a",
+   "4a33d12125"
+  ]
+ },
+ {
+  "name": "Web Production",
+  "text": "We design and develop expressive, intuitive digital experiences where visual craftsmanship meets purposeful functionality.",
+  "items": [
+   "UI/UX Design",
+   "Web Design",
+   "Web Development",
+   "Digital Product Design"
+  ],
+  "images": [
+   "dce0d19809",
+   "6e5840413f",
+   "4211366789"
+  ]
+ },
+ {
+  "name": "Social Media",
+  "text": "Content and campaigns that give a brand a clear, consistent voice across social platforms.",
+  "items": [
+   "Content Planning",
+   "Social Creatives",
+   "Campaigns",
+   "Community Management"
+  ],
+  "images": [
+   "b3eff5e3da",
+   "0e95612fde",
+   "7202814ed6"
+  ]
+ },
+ {
+  "name": "Copywriting",
+  "text": "Words that sound like you and give every message a clear purpose.",
+  "items": [
+   "Brand Voice",
+   "Website Copy",
+   "Campaign Lines",
+   "Editorial Writing"
+  ],
+  "images": [
+   "1455129abf",
+   "9625cd5392",
+   "c9441844d9"
+  ]
+ },
+ {
+  "name": "Scenography",
+  "text": "Spatial concepts that carry a brand into exhibitions, events and physical environments.",
+  "items": [
+   "Exhibition Design",
+   "Event Spaces",
+   "Spatial Concepts",
+   "Signage & Wayfinding"
+  ],
+  "images": [
+   "b27119e74c",
+   "da353cdbea",
+   "4f8edb62e3"
+  ]
+ },
+ {
+  "name": "Press Relations",
+  "text": "Clear stories, shared with the right people at the right moment.",
+  "items": [
+   "PR Strategy",
+   "Press Materials",
+   "Media Outreach",
+   "Launch Communication"
+  ],
+  "images": [
+   "dfd981e147",
+   "4950bcdc5b",
+   "f499370963"
+  ]
+ },
+ {
+  "name": "Motion & 3D",
+  "text": "We bring ideas into motion, creating immersive visual experiences through dimensional design, animation and thoughtful digital interaction.",
+  "items": [
+   "3D Design",
+   "3D Motion",
+   "Motion Graphics",
+   "Website Motion & Animation"
+  ],
+  "images": [
+   "ad45f9939b",
+   "dce0d19809",
+   "6e5840413f"
+  ]
+ },
+ {
+  "name": "Editorial & Graphic Design",
+  "text": "We translate ideas into compelling visual communication through carefully considered typography, composition and graphic systems.",
+  "items": [
+   "Editorial Design",
+   "Brochures",
+   "Posters",
+   "Billboards",
+   "Packaging Design"
+  ],
+  "images": [
+   "6e5840413f",
+   "4211366789",
+   "e2af15cbeb"
+  ]
+ },
+ {
+  "name": "Art & Universal Design",
+  "text": "We explore creative expression through thoughtful visual storytelling and design that considers different people, perspectives and experiences.",
+  "items": [
+   "Art",
+   "Illustration",
+   "Universal Design"
+  ],
+  "images": [
+   "6e5840413f",
+   "4211366789",
+   "e2af15cbeb"
+  ]
+ }
+]
