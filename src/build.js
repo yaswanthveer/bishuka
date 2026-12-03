@@ -11,7 +11,8 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const br = (s) => esc(s).replace(/\n/g, "<br>");
 const slug = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 let R = ""; // relative prefix of the page being written
-const url = (p) => R + p;
+// Links are written without ".html" (hosting uses clean addresses); the files on disk keep the extension
+const url = (p) => (R + p.replace(/^index\.html/, "").replace(/\.html(?=$|#|\?)/, "")).replace(/^(?=$|#|\?)/, "./");
 function img(hash, alt, { cls = "", eager = false, sizes = "" } = {}) {
   const d = dims[hash];
   if (!d) throw new Error("missing image " + hash);
@@ -23,7 +24,7 @@ const eyebrow = (s) => `<p class="label">${esc(s)}</p>`;
 const external = ' target="_blank" rel="noopener"';
 
 /* ---------- shared data ---------- */
-const NAV = [["About Us", "about.html"], ["Services", "services.html"], ["Works", "works.html"], ["Testimonials", "testimonials.html"]];
+const NAV = [["About Us", "about-us.html"], ["Services", "services.html"], ["Works", "works.html"], ["Testimonials", "testimonials.html"]];
 const PROJECTS = [
   { slug: "the-rovera", name: "The Rovera", cover: "14b84201ab", bg: "#f1eeea", cats: "branding digital development editorial", sector: "Luxury Real Estate", kind: "Brand Identity & Editorial", place: "Bengaluru, India · 2026" },
   { slug: "clentr", name: "Clentr", cover: "0a95698564", bg: "#0a0a0a", cats: "digital development motion", sector: "Technology & App Publishing", kind: "Website Design & Motion", place: "India · 2026" },
@@ -63,7 +64,7 @@ const QUOTE_THEME = ["grey", "green", "yellow", "blue", "pink", "sand", "grey", 
 const TICKER = [
   ["Let's make something meaningful. Work with BISHUKA", "careers.html"],
   ["Have something in mind? Schedule a strategy call", "contact.html"],
-  ["Clarity before complexity. Meet BISHUKA", "about.html"],
+  ["Clarity before complexity. Meet BISHUKA", "about-us.html"],
   ["Brands that deserve to be seen. Explore our services", "services.html"],
   ["Different industries, one commitment to meaningful work. View our works", "works.html"],
   ["Strategy, design and technology, working together. See how we help", "services.html"],
@@ -163,7 +164,7 @@ function home() {
   const featured = [["the-rovera", "The Rovera", "Luxury branding & editorial design", "Bengaluru, India · 2026"], ["clentr", "Clentr", "Motion-led digital experience", "India · 2026"], ["dealsamor", "DealsAmor", "Cross-platform digital product design", "United States · 2026"], ["rebase", "Rebase / PostureFlo", "3D character-driven product experience", "United States"]];
   const updates = cfg.updates.length ? `<section class="wrap sec">${eyebrow("NOTES FROM THE STUDIO")}<h2 class="title">Latest Updates</h2>${slider(cfg.updates.map((u) => `<li class="update"><a href="${esc(u.url)}"><p class="label">${esc(u.date)} | ${esc(u.category)}</p><h3>${esc(u.title)}</h3><span>Read ${arrow}</span></a></li>`).join(""), "updates", "Latest updates")}</section>` : "";
   return `<section class="wrap hero"><h1><span>Strategy <i class="pill">${img("4211366789", "", { eager: true })}</i></span><span>Design <i class="pill wide">${img("e2af15cbeb", "", { eager: true })}<b></b></i> &amp;</span><span>Technology <a class="round" href="${url("services.html")}" aria-label="See our services">${arrow}</a></span></h1></section>
-<section class="wrap intro reveal"><div><p class="lead">BISHUKA brings strategy, design and technology together to shape meaningful brands, expressive digital experiences and ideas that deserve to be seen.</p>${button("About us", url("about.html"), "soft")}</div>
+<section class="wrap intro reveal"><div><p class="lead">BISHUKA brings strategy, design and technology together to shape meaningful brands, expressive digital experiences and ideas that deserve to be seen.</p>${button("About us", url("about-us.html"), "soft")}</div>
 <div><p>BISHUKA is an independent creative agency working at the intersection of strategy, design, art and technology.</p><p>We bring different creative disciplines together to build identities, experiences and ideas with purpose.</p></div></section>
 ${statement()}
 <section class="wrap sec tight reveal">${eyebrow("STRATEGY · DESIGN · TECHNOLOGY")}<h2 class="title">Our Expertise</h2></section>
@@ -330,7 +331,7 @@ fs.writeFileSync(path.join(OUT, "assets/main.js"), `window.BSK=${JSON.stringify(
 const DESC = "BISHUKA is an independent creative agency working at the intersection of strategy, design, art and technology.";
 const page = (file, title, body, current = file, desc = DESC) => write(file, { title, desc, body, current });
 page("index.html", "BISHUKA · Creative Agency", home);
-page("about.html", "About Us · BISHUKA", about);
+page("about-us.html", "About Us · BISHUKA", about);
 page("services.html", "Services · BISHUKA", servicesPage);
 page("works.html", "Selected Works · BISHUKA", works);
 page("testimonials.html", "Testimonials · BISHUKA", testimonialsPage);
@@ -349,6 +350,6 @@ write("privacy.html", { title: "Privacy · BISHUKA", desc: "How BISHUKA handles 
 write("404.html", { title: "Page not found · BISHUKA", desc: DESC, body: () => `<section class="wrap pagehead center"><h1 class="title">Page not found.</h1>${button("Back to home", url("index.html"), "soft")}</section>` });
 // The 404 page can be served from any depth, so it uses root-relative links.
 const nf = path.join(OUT, "404.html");
-fs.writeFileSync(nf, fs.readFileSync(nf, "utf8").replace(/(href|src)="(?!https?:|mailto:|#|\/)/g, '$1="/'));
+fs.writeFileSync(nf, fs.readFileSync(nf, "utf8").replace(/(href|src)="(?!https?:|mailto:|#|\/)/g, '$1="/').replace(/="\/\.\//g, '="/'));
 fs.writeFileSync(path.join(OUT, "robots.txt"), cfg.allowSearchEngines ? "User-agent: *\nAllow: /\n" : "User-agent: *\nDisallow: /\n");
 console.log(`Built ${8 + cases.length} pages into ${OUT}`);

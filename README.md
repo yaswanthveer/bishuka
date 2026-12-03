@@ -24,7 +24,7 @@ To build with Origin, obtain the font and the right to use it on the web from it
 
 ## Preloader
 
-Plays on the home page once per browser tab. Replay it with `/index.html?intro`.
+Plays on the home page once per browser tab. Replay it with `/?intro`.
 
 ## Testimonials
 

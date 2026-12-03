@@ -5,6 +5,7 @@ const port = Number(process.env.PORT) || 4321;
 http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split("?")[0]);
   if (p.endsWith("/")) p += "index.html";
+  if (!path.extname(p)) p += ".html"; // clean addresses, as on the live host
   const file = path.join(root, path.normalize(p));
   if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
   fs.readFile(file, (err, data) => {
