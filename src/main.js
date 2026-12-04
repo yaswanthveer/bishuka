@@ -199,7 +199,9 @@
       else el.style.setProperty("--e", clamp((h - r.top) / (h * 0.55)));
     });
   }
-  addEventListener("scroll", effects, { passive: true });
+  let queued = false;
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; effects(); }); } };
+  addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", effects);
   addEventListener("load", effects);
   addEventListener("intro:end", effects);
@@ -207,36 +209,9 @@
   // Anything still hidden at the very end of the page is shown
   addEventListener("scroll", () => { if (innerHeight + scrollY >= document.body.scrollHeight - 4) { pending.forEach((el) => el.classList.add("in")); pending = []; } }, { passive: true });
 
-  // Smooth, weighted scrolling for mouse wheels and trackpads
+  // Pointer extras (the page itself uses the browser's own scrolling)
   const fine = matchMedia("(pointer:fine)").matches;
   if (fine && !calm) {
-    let target = scrollY, current = scrollY, running = false, before = 0;
-    const frame = (t) => {
-      if (!running) return;
-      const k = 1 - Math.pow(1 - 0.11, Math.min(4, (t - before) / 16.7 || 1)); before = t;
-      current += (target - current) * k;
-      if (Math.abs(target - current) < 0.5) { current = target; running = false; }
-      scrollTo({ top: current, behavior: "instant" });
-      if (running) requestAnimationFrame(frame);
-    };
-    const scrollsInside = (el, dy) => {
-      for (; el && el !== document.body; el = el.parentElement) {
-        if (el.scrollHeight > el.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) {
-          if ((dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) || (dy < 0 && el.scrollTop > 0)) return true;
-        }
-      }
-      return false;
-    };
-    addEventListener("wheel", (e) => {
-      if (e.ctrlKey || e.defaultPrevented || !menu.hidden || Math.abs(e.deltaX) > Math.abs(e.deltaY) || scrollsInside(e.target, e.deltaY)) return;
-      e.preventDefault();
-      if (!running) target = current = scrollY;
-      const dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
-      target = Math.min(document.documentElement.scrollHeight - innerHeight, Math.max(0, target + dy));
-      if (!running) { running = true; before = performance.now(); requestAnimationFrame(frame); }
-    }, { passive: false });
-    ["keydown", "pointerdown", "touchstart"].forEach((n) => addEventListener(n, () => (running = false), { passive: true }));
-
     // Dot that trails the pointer
     const dot = document.body.appendChild(Object.assign(document.createElement("div"), { className: "dot" }));
     dot.setAttribute("aria-hidden", "true");

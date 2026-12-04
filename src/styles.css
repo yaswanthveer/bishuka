@@ -137,7 +137,6 @@ body.locked{overflow:hidden}
 .band .b-list li{font-size:var(--small);padding:2px 0}
 .b-img{border-radius:var(--r);overflow:hidden;aspect-ratio:16/10}
 .b-img img,.detail .shots img,.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
-.band:hover .b-img img{transform:scale(1.05)}
 @media(min-width:800px){.band .wrap{grid-template-columns:1.1fr .8fr 1.15fr;column-gap:1.5rem}.b-img{justify-self:end;width:100%;max-width:32.5rem;aspect-ratio:9/8}}
 
 /* cards */
@@ -444,12 +443,12 @@ header>.wordmark{padding-top:calc(var(--tick) + var(--gap))}
   .band .b-main p{font-size:.875rem}
   .band .b-list li{line-height:1.4}
 }
-.b-img img{transition:none}
+.b-img img{transition:transform .45s cubic-bezier(.22,1,.36,1),scale .6s cubic-bezier(.22,1,.36,1)}
 .b-img{background:rgba(0,0,0,.06)}
 .js .b-img img{transform-origin:50% 100%;transform:translateX(calc((1 - var(--e,1)) * 24%)) rotate(calc((1 - var(--e,1)) * 4deg)) scale(calc(1 + (1 - var(--e,1)) * .08))}
-.band:hover .b-img img{transform:scale(1.04)}
+.band:hover .b-img img{scale:1.04}
 /* narrow screens: pictures settle straight inside their box, no sideways tilt */
-@media(max-width:799px){.js .b-img img,.js .band:hover .b-img img{transform-origin:50% 50%;transform:scale(calc(1 + (1 - var(--e,1)) * .14))}}
+@media(max-width:799px){.js .b-img img{transform-origin:50% 50%;transform:scale(calc(1 + (1 - var(--e,1)) * .14))}}
 
 /* headings rise from behind a line, pictures wipe upwards */
 .mask{display:block;overflow:hidden;padding-bottom:.18em;margin-bottom:-.18em}
