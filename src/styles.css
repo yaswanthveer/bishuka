@@ -445,10 +445,9 @@ header>.wordmark{padding-top:calc(var(--tick) + var(--gap))}
 }
 .b-img img{transition:transform .45s cubic-bezier(.22,1,.36,1),scale .6s cubic-bezier(.22,1,.36,1)}
 .b-img{background:rgba(0,0,0,.06)}
-.js .b-img img{transform-origin:50% 100%;transform:translateX(calc((1 - var(--e,1)) * 24%)) rotate(calc((1 - var(--e,1)) * 4deg)) scale(calc(1 + (1 - var(--e,1)) * .08))}
+/* pictures settle straight inside their box on every screen size */
+.js .b-img img{transform-origin:50% 50%;transform:scale(calc(1 + (1 - var(--e,1)) * .14))}
 .band:hover .b-img img{scale:1.04}
-/* narrow screens: pictures settle straight inside their box, no sideways tilt */
-@media(max-width:799px){.js .b-img img{transform-origin:50% 50%;transform:scale(calc(1 + (1 - var(--e,1)) * .14))}}
 
 /* headings rise from behind a line, pictures wipe upwards */
 .mask{display:block;overflow:hidden;padding-bottom:.18em;margin-bottom:-.18em}
