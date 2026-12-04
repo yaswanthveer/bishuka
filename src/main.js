@@ -3,7 +3,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Preloader (home page only, first visit; add ?intro to the address to replay it once)
+  // Preloader (home page only, once per browser tab; add ?intro to the address to replay it)
   const root = document.documentElement;
   const pre = $(".pre");
   if (pre && root.classList.contains("preloading")) {

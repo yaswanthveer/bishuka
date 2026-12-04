@@ -99,8 +99,8 @@ ${col("Contact", [li("Contact Us", url("contact.html")), li("Schedule a strategy
 ${wordmark("big")}<p class="copy label">© 2026 BISHUKA CREATIVE AGENCY. ALL RIGHTS RESERVED. · <a href="${url("privacy.html")}">PRIVACY</a></p>${ticker()}</footer>`;
 }
 /* ---------- preloader (home page): count, full-screen tiger eye, one blink, BISHUKA comes through the pupil ---------- */
-// Plays on a visitor's first visit only: remembered as soon as it starts, and "?intro" is removed so a refresh never replays it
-const introHead = () => `<script>try{var d=document.documentElement,again=/[?&]intro(?![a-z])/.test(location.search);if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(again||!localStorage.getItem("bishuka-intro"))){localStorage.setItem("bishuka-intro","1");if(again)history.replaceState(null,"",location.pathname+location.hash);d.classList.add("preloading");setTimeout(function(){d.classList.remove("preloading")},15000)}}catch(e){}</script>
+// Plays once in each browser tab: a new tab shows it, a refresh of that tab does not. "?intro" replays it and is then removed
+const introHead = () => `<script>try{var d=document.documentElement,again=/[?&]intro(?![a-z])/.test(location.search);if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(again||!sessionStorage.getItem("bishuka-intro"))){sessionStorage.setItem("bishuka-intro","1");if(again)history.replaceState(null,"",location.pathname+location.hash);d.classList.add("preloading");setTimeout(function(){d.classList.remove("preloading")},15000)}}catch(e){}</script>
 <link rel="preload" href="${url("assets/brand/bishuka-tiger.webp")}" as="image">`;
 const preloader = () => `<div class="pre">
 <div class="pre-base" aria-hidden="true"><p class="pre-count">0%</p></div>
@@ -374,12 +374,12 @@ cases.forEach((c, i) => page(`work/${PROJECTS[i].slug}.html`, `${PROJECTS[i].nam
 const PRIVACY = [
   ["What you send us", "Our enquiry, application and newsletter forms open your own email app with your message filled in. Nothing is sent until you press send. We then receive your email address and whatever you chose to write, and we use it to reply to you and to handle your request."],
   ["Booking a call", "Calls are booked through Cal.com, shown inside this website, and held as online video calls. The details you enter there are handled by Cal.com and the video service under their own privacy policies, and they may use cookies. We receive your booking details so that we can meet you."],
-  ["What this website stores", "We do not run advertising or analytics tools. Your browser keeps one small note that the opening animation has played, so it is not shown to you again."],
+  ["What this website stores", "We do not run advertising or analytics tools. Your browser keeps one small note that the opening animation has played, so it is not shown again in the same tab."],
   ["Hosting and links", "The company that hosts this website may keep standard technical logs, such as IP address and browser type. Links to other websites are covered by their own policies."],
   ["Keeping and deleting", "We keep messages only as long as we need them for the conversation or project, or as the law requires. We do not sell your information."],
 ];
 write("privacy.html", { title: "Privacy · BISHUKA", desc: "How BISHUKA handles the information you share.", body: () => `<section class="wrap pagehead">${eyebrow("PRIVACY")}<h1 class="title">Privacy</h1><p class="lead">A short note on the information you share with BISHUKA.</p></section>
-<section class="wrap legal">${PRIVACY.map(([h, t]) => `<h2>${h}</h2><p>${t}</p>`).join("")}<h2>Your choices</h2><p>To see, correct or delete the information we hold about you, write to <a href="mailto:${cfg.email}">${cfg.email}</a>.</p><p class="muted small">Last updated 3 December 2026.</p></section>` });
+<section class="wrap legal">${PRIVACY.map(([h, t]) => `<h2>${h}</h2><p>${t}</p>`).join("")}<h2>Your choices</h2><p>To see, correct or delete the information we hold about you, write to <a href="mailto:${cfg.email}">${cfg.email}</a>.</p><p class="muted small">Last updated 4 December 2026.</p></section>` });
 write("404.html", { title: "Page not found · BISHUKA", desc: DESC, body: () => `<section class="wrap pagehead center"><h1 class="title">Page not found.</h1>${button("Back to home", url("index.html"), "soft")}</section>` });
 // The 404 page can be served from any depth, so it uses root-relative links.
 const nf = path.join(OUT, "404.html");
