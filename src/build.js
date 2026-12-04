@@ -140,7 +140,7 @@ function write(file, { title, desc, body, current = "" }) {
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 ${seoHead(file, title)}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<link rel="icon" href="${url("assets/brand/favicon.png")}" type="image/png"><link rel="apple-touch-icon" href="${url("assets/brand/apple-touch-icon.png")}">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/brand/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="${url("assets/brand/apple-touch-icon.png")}">
 <link rel="preload" href="${url("assets/fonts/Origin-RegularText.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${url("assets/styles.css")}">${file === "index.html" ? introHead() : ""}</head>
 <body id="top">${file === "index.html" ? preloader() : ""}<a class="skip" href="#main">Skip to content</a>
@@ -359,6 +359,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(SRC, "assets"), path.join(OUT, "assets"), { recursive: true, filter: (f) => !f.endsWith(".DS_Store") });
 fs.copyFileSync(path.join(SRC, "styles.css"), path.join(OUT, "assets/styles.css"));
+fs.copyFileSync(path.join(SRC, "assets/favicon.ico"), path.join(OUT, "favicon.ico")); // browsers and crawlers ask for it at the root
 fs.writeFileSync(path.join(OUT, "assets/main.js"), `window.BSK=${JSON.stringify({ email: cfg.email })};\n` + fs.readFileSync(path.join(SRC, "main.js"), "utf8"));
 const DESC = "BISHUKA is an independent creative agency working at the intersection of strategy, design, art and technology.";
 const page = (file, title, body, current = file, desc = DESC) => write(file, { title, desc, body, current });
