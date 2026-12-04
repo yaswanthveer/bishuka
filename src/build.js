@@ -21,7 +21,7 @@ function img(hash, alt, { cls = "", eager = false, sizes = "" } = {}) {
 const arrow = `<span aria-hidden="true">→</span>`;
 const button = (label, href, kind = "") => `<a class="btn ${kind}" href="${href}"><span>${esc(label)}</span><i>${arrow}</i></a>`;
 const eyebrow = (s) => `<p class="label">${esc(s)}</p>`;
-const external = ' target="_blank" rel="noopener"';
+const external = ' rel="noopener"'; // every link opens in the same tab
 
 /* ---------- shared data ---------- */
 const NAV = [["About Us", "about-us.html"], ["Services", "services.html"], ["Works", "works.html"], ["Testimonials", "testimonials.html"]];
@@ -111,12 +111,32 @@ const preloader = () => `<div class="pre">
 <img class="pre-word" src="${url("assets/brand/bishuka-wordmark.svg")}" width="1282" height="247" alt="">
 <button class="pre-skip" type="button">Skip intro</button>
 </div>`;
+const SITE = (cfg.siteUrl || "").replace(/\/$/, "");
+const address = (file) => `${SITE}/${file.replace(/^index\.html$/, "").replace(/\.html$/, "")}`;
+// Pages kept out of search results: the error page, and testimonials while they are only samples
+const hidden = (file) => !cfg.allowSearchEngines || file === "404.html" || (file === "testimonials.html" && cfg.showSampleTestimonials);
+const listed = [];
+function seoHead(file, title) {
+  if (hidden(file)) return '<meta name="robots" content="noindex">';
+  if (!SITE) return "";
+  listed.push(address(file));
+  let out = `<link rel="canonical" href="${address(file)}"><meta property="og:url" content="${address(file)}"><meta property="og:type" content="website"><meta property="og:site_name" content="BISHUKA">`;
+  if (file === "index.html") {
+    const same = [cfg.linkedin, cfg.behance].filter(Boolean);
+    const data = { "@context": "https://schema.org", "@graph": [
+      { "@type": "Organization", "@id": `${SITE}/#agency`, name: "BISHUKA", alternateName: "Bishuka Creative Agency", url: `${SITE}/`, logo: `${SITE}/assets/brand/apple-touch-icon.png`, email: cfg.email, description: DESC, ...(same.length ? { sameAs: same } : {}) },
+      { "@type": "WebSite", name: "BISHUKA", alternateName: "Bishuka Creative Agency", url: `${SITE}/`, publisher: { "@id": `${SITE}/#agency` } },
+    ] };
+    out += `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+  }
+  return out;
+}
 function write(file, { title, desc, body, current = "" }) {
   R = file.includes("/") ? "../" : "";
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-${cfg.allowSearchEngines ? "" : '<meta name="robots" content="noindex">'}
+${seoHead(file, title)}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <link rel="icon" href="${url("assets/brand/favicon.png")}" type="image/png"><link rel="apple-touch-icon" href="${url("assets/brand/apple-touch-icon.png")}">
 <link rel="preload" href="${url("assets/fonts/Origin-RegularText.woff2")}" as="font" type="font/woff2" crossorigin>
@@ -361,5 +381,7 @@ write("404.html", { title: "Page not found · BISHUKA", desc: DESC, body: () => 
 // The 404 page can be served from any depth, so it uses root-relative links.
 const nf = path.join(OUT, "404.html");
 fs.writeFileSync(nf, fs.readFileSync(nf, "utf8").replace(/(href|src)="(?!https?:|mailto:|#|\/)/g, '$1="/').replace(/="\/\.\//g, '="/'));
-fs.writeFileSync(path.join(OUT, "robots.txt"), cfg.allowSearchEngines ? "User-agent: *\nAllow: /\n" : "User-agent: *\nDisallow: /\n");
+const mapped = cfg.allowSearchEngines && SITE;
+if (mapped) fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((u) => `<url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, "robots.txt"), cfg.allowSearchEngines ? `User-agent: *\nAllow: /\n${mapped ? `Sitemap: ${SITE}/sitemap.xml\n` : ""}` : "User-agent: *\nDisallow: /\n");
 console.log(`Built ${8 + cases.length} pages into ${OUT}`);
