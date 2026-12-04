@@ -120,11 +120,12 @@ function seoHead(file, title) {
   if (hidden(file)) return '<meta name="robots" content="noindex">';
   if (!SITE) return "";
   listed.push(address(file));
-  let out = `<link rel="canonical" href="${address(file)}"><meta property="og:url" content="${address(file)}"><meta property="og:type" content="website"><meta property="og:site_name" content="BISHUKA">`;
+  const share = `${SITE}/assets/brand/share.png`; // preview image for search results and shared links
+  let out = `<meta name="robots" content="max-image-preview:large"><meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BISHUKA tiger eye and wordmark"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${address(file)}"><meta property="og:url" content="${address(file)}"><meta property="og:type" content="website"><meta property="og:site_name" content="BISHUKA">`;
   if (file === "index.html") {
     const same = [cfg.linkedin, cfg.behance].filter(Boolean);
     const data = { "@context": "https://schema.org", "@graph": [
-      { "@type": "Organization", "@id": `${SITE}/#agency`, name: "BISHUKA", alternateName: "Bishuka Creative Agency", url: `${SITE}/`, logo: `${SITE}/assets/brand/apple-touch-icon.png`, email: cfg.email, description: DESC, ...(same.length ? { sameAs: same } : {}) },
+      { "@type": "Organization", "@id": `${SITE}/#agency`, name: "BISHUKA", alternateName: "Bishuka Creative Agency", url: `${SITE}/`, image: share, logo: `${SITE}/assets/brand/apple-touch-icon.png`, email: cfg.email, description: DESC, ...(same.length ? { sameAs: same } : {}) },
       ...(cfg.people || []).map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.jobTitle, worksFor: { "@id": `${SITE}/#agency` }, sameAs: p.profiles })),
       { "@type": "WebSite", name: "BISHUKA", alternateName: "Bishuka Creative Agency", url: `${SITE}/`, publisher: { "@id": `${SITE}/#agency` } },
     ] };
