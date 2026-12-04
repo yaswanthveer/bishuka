@@ -3,7 +3,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Preloader (home page only, once per visit; add ?intro to the address to replay it)
+  // Preloader (home page only, first visit; add ?intro to the address to replay it once)
   const root = document.documentElement;
   const pre = $(".pre");
   if (pre && root.classList.contains("preloading")) {
@@ -29,7 +29,6 @@
       done = true;
       timers.forEach(clearTimeout);
       removeEventListener("resize", layout);
-      try { sessionStorage.setItem("bishuka-intro", "1"); } catch (e) {}
       others.forEach((el) => (el.inert = false));
       root.classList.remove("preloading", "pre-landing");
       root.classList.add("pre-done");
@@ -339,19 +338,31 @@
   // Works filters and list view
   const works = $("[data-works]");
   if (works) {
-    const list = $(".works", works), cards = $$(".card", list);
+    const list = $("[data-works-list]"), panels = $$(".band", list);
+    // keep the folder tabs in order for whichever projects are showing
+    const restack = (shown) => {
+      const n = shown.length, r = n % 3, top = Math.min(2, n - 1);
+      let before = 0;
+      shown.forEach((el, i) => {
+        const at = n < 3 ? i : r && i >= n - r ? 3 - r + (i - (n - r)) : i % 3;
+        el.style.setProperty("--n", at); el.style.setProperty("--m", top); el.style.setProperty("--p", i ? top - before : 0);
+        before = at;
+      });
+    };
     $$("[data-filter]", works).forEach((b) => b.addEventListener("click", () => {
       const f = b.dataset.filter;
       $$("[data-filter]", works).forEach((o) => o.setAttribute("aria-pressed", o === b));
-      let n = 0;
-      cards.forEach((c) => { c.hidden = f !== "all" && !c.dataset.cats.split(" ").includes(f); if (!c.hidden) n++; });
-      list.classList.toggle("filtered", f !== "all");
-      $("[data-count-out]", works).textContent = `${n} project${n === 1 ? "" : "s"} shown`;
+      panels.forEach((c) => (c.hidden = f !== "all" && !c.dataset.cats.split(" ").includes(f)));
+      const shown = panels.filter((c) => !c.hidden);
+      restack(shown);
+      $("[data-count-out]", works).textContent = `${shown.length} project${shown.length === 1 ? "" : "s"} shown`;
+      dispatchEvent(new Event("scroll"));
     }));
     const view = $("[data-view]", works);
     view.addEventListener("click", () => {
       const on = list.classList.toggle("list");
       view.setAttribute("aria-pressed", on);
+      dispatchEvent(new Event("scroll"));
     });
   }
 

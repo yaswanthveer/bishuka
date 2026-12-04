@@ -99,7 +99,8 @@ ${col("Contact", [li("Contact Us", url("contact.html")), li("Schedule a strategy
 ${wordmark("big")}<p class="copy label">© 2026 BISHUKA CREATIVE AGENCY. ALL RIGHTS RESERVED. · <a href="${url("privacy.html")}">PRIVACY</a></p>${ticker()}</footer>`;
 }
 /* ---------- preloader (home page): count, full-screen tiger eye, one blink, BISHUKA comes through the pupil ---------- */
-const introHead = () => `<script>try{var d=document.documentElement;if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(/[?&]intro(?![a-z])/.test(location.search)||!sessionStorage.getItem("bishuka-intro"))){d.classList.add("preloading");setTimeout(function(){d.classList.remove("preloading")},15000)}}catch(e){}</script>
+// Plays on a visitor's first visit only: remembered as soon as it starts, and "?intro" is removed so a refresh never replays it
+const introHead = () => `<script>try{var d=document.documentElement,again=/[?&]intro(?![a-z])/.test(location.search);if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(again||!localStorage.getItem("bishuka-intro"))){localStorage.setItem("bishuka-intro","1");if(again)history.replaceState(null,"",location.pathname+location.hash);d.classList.add("preloading");setTimeout(function(){d.classList.remove("preloading")},15000)}}catch(e){}</script>
 <link rel="preload" href="${url("assets/brand/bishuka-tiger.webp")}" as="image">`;
 const preloader = () => `<div class="pre">
 <div class="pre-base" aria-hidden="true"><p class="pre-count">0%</p></div>
@@ -206,12 +207,20 @@ function servicesPage() {
   return `<section class="wrap pagehead center">${eyebrow("ALL-IN-ONE CREATIVE AGENCY")}<h1 class="title">Our expertise at a glance</h1><nav class="chips" aria-label="Services">${services.map((s, i) => `<a href="#${slug(s.name)}">${short[i]}</a>`).join("")}</nav></section>
 <div class="wrap mosaic reveal">${["e2af15cbeb", "ad45f9939b", "dce0d19809", "6e5840413f", "e2af15cbeb"].map((h) => `<div>${img(h, "")}</div>`).join("")}</div>
 <section class="evolve wrap" data-evolve><h2>Evolve with</h2><div class="ev-list">${evolve.map((s) => `<article class="ev"><div class="ev-in"><h3><a href="#${slug(s.name)}">${esc(s.name)}</a></h3><p>${esc(s.text)}</p><ul>${s.items.map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join("")}</ul></div></article>`).join("")}</div></section>
-<div class="wrap details">${services.map((s, i) => `<section id="${slug(s.name)}" class="detail t-${DETAIL_THEME[i]} reveal"><div><p class="label">${String(i + 1).padStart(2, "0")} / ${services.length}</p><h2>${esc(s.name)}</h2><p>${esc(s.text)}</p><ul>${s.items.map((x) => `<li>${esc(x)}<span aria-hidden="true">+</span></li>`).join("")}</ul><a class="btn solid" href="${url(`contact.html?service=${encodeURIComponent(s.name)}`)}"><span>Discuss this service ${arrow}</span></a></div>
-<div class="shots">${s.images.map((h) => `<div>${img(h, "")}</div>`).join("")}</div></section>`).join("")}</div>
+<div class="bands svc">${services.map((s, i) => { const v = `style="--n:${tab(i)};--p:${i ? 2 - tab(i - 1) : 0}"`; return `<span class="anchor" id="${slug(s.name)}" ${v}></span><section class="band t-${DETAIL_THEME[i]}" ${v}><div class="wrap"><div class="b-main"><h2>${esc(s.name)}</h2><div><p>${esc(s.text)}</p><p class="label">${String(i + 1).padStart(2, "0")} / ${services.length}</p></div></div><div class="b-list"><a class="btn solid" href="${url(`contact.html?service=${encodeURIComponent(s.name)}`)}"><span>Discuss this service ${arrow}</span></a><ul>${s.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div><div class="b-shots">${s.images.map((h) => `<div class="b-img">${img(h, "")}</div>`).join("")}</div></div></section>`; }).join("")}</div>
 <section class="wrap sec reveal">${eyebrow("HOW WE WORK")}<h2 class="title">From first conversation to finished work.</h2><ol class="steps">${steps.map(([t, d, c], i) => `<li class="t-${c}"><span class="label">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol></section>
 ${stats(false)}${ctaPair(["Not sure where to start?", "Schedule a strategy call", "Let's talk.", "contact.html#book"], ["Want to see it applied?", "Browse selected projects", "Works", "works.html"])}`;
 }
 
+// A project as a folder panel; long names get a short tab title and appear in full underneath
+function workPanel(p, i) {
+  const n = PROJECTS.length, r = n % 3, at = (k) => (r && k >= n - r ? 3 - r + (k - (n - r)) : k % 3);
+  const short = { "restaurant-management": "Restaurant Management", portfolios: "Portfolios" }[p.slug] || p.name;
+  const href = url(`work/${p.slug}.html`);
+  const media = p.cover ? img(p.cover, p.name + " project cover") : `<span class="typo">Restaurant Menu &amp;<br>Billing Management</span>`;
+  return `<li class="band t-${WORK_THEME[i]}" data-cats="${p.cats}" style="--n:${at(i)};--p:${i ? 2 - at(i - 1) : 0}"><div class="wrap"><div class="b-main"><h3>${esc(short)}</h3><div><p>${esc(short === p.name ? p.kind : `${p.name} · ${p.kind}`)}</p><p class="label">${String(i + 1).padStart(2, "0")} / ${n}</p></div></div><div class="b-list"><a class="round" href="${href}" aria-label="View ${esc(p.name)}">${arrow}</a><ul><li>${esc(p.sector)}</li><li>${esc(p.place)}</li><li><a href="${href}">View project ${arrow}</a></li></ul></div><a class="b-img ${["white-clothing", "the-rovera"].includes(p.slug) ? "fill" : ""}" style="--bg:${p.bg}" href="${href}" tabindex="-1" aria-hidden="true">${media}</a></div></li>`;
+}
+const WORK_THEME = ["light", "dark", "green", "yellow", "pink", "sand", "blue", "grey"];
 function works() {
   const filters = [["all", "All Works"], ["branding", "Branding"], ["digital", "Digital Experiences"], ["product", "Product Design"], ["development", "Development"], ["motion", "Motion & 3D"], ["editorial", "Editorial"], ["fashion", "Fashion"]];
   const practice = ["Poster Design", "Real Estate Brochures", "Editorial Design", "Brand Identity", "Logo Design", "3D Architectural Renders", "Blender Visualizations", "Apparel & T-Shirt Graphics", "Motion Design", "Website Development", "Creative Campaign Visuals"];
@@ -219,7 +228,8 @@ function works() {
 <section class="wrap intro"><div><p class="lead">Different industries. Different challenges. One commitment to meaningful work.</p></div><div><p>From defining identities to building digital experiences, our work brings together strategy, creativity and technology. Every project represents a different challenge, approached with the same attention to clarity, craft and purpose.</p><p class="label">REAL ESTATE · TECHNOLOGY · CYBERSECURITY · FOOD &amp; HOSPITALITY · HEALTH &amp; FITNESS · FASHION &amp; LIFESTYLE · RESTAURANT MANAGEMENT · PERSONAL BRANDING · CREATIVE INDUSTRIES</p></div></section>
 <section class="wrap sec tight" data-works><h2 class="sr">Projects</h2><div class="filters" role="group" aria-label="Filter projects">${filters.map(([k, l], i) => `<button type="button" data-filter="${k}" aria-pressed="${!i}">${esc(l)}</button>`).join("")}<button type="button" data-view aria-pressed="false">List view</button></div>
 <p class="sr" aria-live="polite" data-count-out></p>
-<ul class="works">${PROJECTS.map((p, i) => `${projectCard(p)}<h3><span>0${i + 1}</span> ${esc(p.name)}</h3><p>${esc(p.sector)} · ${esc(p.kind)}</p><p><small>${esc(p.place)}</small></p><span>View project ${arrow}</span></a></li>`).join("")}</ul></section>
+</section>
+<ul class="bands works" data-works-list>${PROJECTS.map((p, i) => workPanel(p, i)).join("")}</ul>
 <section class="wrap sec reveal">${eyebrow("WIDER PRACTICE")}<h2 class="title">Beyond the Brief.</h2><p class="lead">Not every creative idea belongs to a single discipline. Our wider practice explores visual identities, editorial experiences, motion, dimensional design and creative collaborations across different industries.</p><p class="muted">We have worked with independent creators, students, professionals, small businesses and creative firms, including a collaboration with Dream Bright Studios in Chennai.</p><ul class="cols">${practice.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
 ${mainCtas()}`;
 }
@@ -341,7 +351,7 @@ cases.forEach((c, i) => page(`work/${PROJECTS[i].slug}.html`, `${PROJECTS[i].nam
 const PRIVACY = [
   ["What you send us", "Our enquiry, application and newsletter forms open your own email app with your message filled in. Nothing is sent until you press send. We then receive your email address and whatever you chose to write, and we use it to reply to you and to handle your request."],
   ["Booking a call", "Calls are booked through Cal.com, shown inside this website, and held as online video calls. The details you enter there are handled by Cal.com and the video service under their own privacy policies, and they may use cookies. We receive your booking details so that we can meet you."],
-  ["What this website stores", "We do not run advertising or analytics tools. Your browser keeps one short-lived note that the opening animation has played, so it is not repeated in the same tab."],
+  ["What this website stores", "We do not run advertising or analytics tools. Your browser keeps one small note that the opening animation has played, so it is not shown to you again."],
   ["Hosting and links", "The company that hosts this website may keep standard technical logs, such as IP address and browser type. Links to other websites are covered by their own policies."],
   ["Keeping and deleting", "We keep messages only as long as we need them for the conversation or project, or as the law requires. We do not sell your information."],
 ];
