@@ -1,7 +1,15 @@
 {
   "email": "bishukacreativeagency@gmail.com",
   "calLink": "https://cal.com/bishuka-creative-agency-btzrw2/30min",
-  "linkedin": "",
+  "linkedin": "https://www.linkedin.com/company/144222368/",
+  "instagram": "https://www.instagram.com/yaswanthveer.k_/",
+  "people": [
+    {
+      "name": "Yaswanth Veer Kandukuri",
+      "jobTitle": "Head of Design",
+      "profiles": ["https://www.linkedin.com/in/yaswanthveer-k/", "https://www.instagram.com/yaswanthveer.k_/"]
+    }
+  ],
   "behance": "",
   "city": "",
   "timeZone": "",

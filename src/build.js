@@ -85,7 +85,7 @@ const menu = () => `<div id="menu" class="menu" hidden role="dialog" aria-modal=
   <div class="menutop"><span>BISHUKA · CREATIVE AGENCY</span><button type="button" class="menuclose">Close</button></div>
   <ul>${[["Home", "index.html"], ...NAV, ["Contact Us", "contact.html"], ["Careers", "careers.html"]].map(([l, h]) => `<li><a href="${url(h)}">${l}</a></li>`).join("")}</ul></div>`;
 function footer(current) {
-  const social = [["LinkedIn", cfg.linkedin], ["Behance", cfg.behance]].filter((s) => s[1]);
+  const social = [["LinkedIn", cfg.linkedin], ["Instagram", cfg.instagram], ["Behance", cfg.behance]].filter((s) => s[1]);
   const col = (h, items) => `<div><h2>${h}</h2><ul>${items.join("")}</ul></div>`;
   const li = (l, h, ex = "") => `<li><a href="${h}"${ex}>${esc(l)}</a></li>`;
   return `<footer class="foot">${navRow(current, "bottom")}
@@ -125,6 +125,7 @@ function seoHead(file, title) {
     const same = [cfg.linkedin, cfg.behance].filter(Boolean);
     const data = { "@context": "https://schema.org", "@graph": [
       { "@type": "Organization", "@id": `${SITE}/#agency`, name: "BISHUKA", alternateName: "Bishuka Creative Agency", url: `${SITE}/`, logo: `${SITE}/assets/brand/apple-touch-icon.png`, email: cfg.email, description: DESC, ...(same.length ? { sameAs: same } : {}) },
+      ...(cfg.people || []).map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.jobTitle, worksFor: { "@id": `${SITE}/#agency` }, sameAs: p.profiles })),
       { "@type": "WebSite", name: "BISHUKA", alternateName: "Bishuka Creative Agency", url: `${SITE}/`, publisher: { "@id": `${SITE}/#agency` } },
     ] };
     out += `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
@@ -203,7 +204,7 @@ const TEAM = [
 ];
 function about() {
   const principles = [["Clarity Before Complexity", "We remove the unnecessary and focus on what genuinely matters.", "grey"], ["Craft in Every Detail", "Every decision, from typography to interaction, contributes to the quality of the experience.", "green"], ["Creativity With Purpose", "Creative work should communicate something meaningful, not simply look impressive.", "dark"], ["Better Together", "Different perspectives make ideas stronger. Collaboration is fundamental to our process.", "yellow"], ["Technology Meets Imagination", "We combine creative thinking with technical capabilities to explore new possibilities.", "blue"], ["Relationships Matter", "Meaningful work begins with trust, respect and shared understanding.", "dark"]];
-  const social = [["LinkedIn", cfg.linkedin], ["Behance", cfg.behance]].filter((s) => s[1]).map((s) => s[0]).join(" · ");
+  const social = [["LinkedIn", cfg.linkedin], ["Instagram", cfg.instagram], ["Behance", cfg.behance]].filter((s) => s[1]).map((s) => s[0]).join(" · ");
   return `<section class="wrap pagehead">${eyebrow("INDEPENDENT CREATIVE AGENCY")}<h1 class="title">About Us</h1></section>
 <section class="wrap collage" aria-label="Our team"><div class="headline"><h2>A team that lives for creativity.</h2><a class="pillbtn" href="${url("careers.html")}">View open roles</a></div>
 <ul>${TEAM.map(([h, role, name, x, y], i) => `<li class="person" style="--x:${x}%;--y:${y}%;--d:${i}">${img(h, name)}<p class="label">${esc(role)}</p><p>${esc(name)}</p></li>`).join("")}</ul>
